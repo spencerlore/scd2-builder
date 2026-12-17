@@ -75,6 +75,13 @@ class ApplyTests(Case):
                                                                  (1, "Ada", "Athens", None, "2026-03-03", OPEN, 1)])
         self.assertEqual([r[2] for r in self.dim() if r[0] == 2], ["Corinth", None])
 
+    def test_rows_with_nulls_are_counted_as_unchanged(self):
+        rows = [(1, "Ada", None, None), (2, "Bram", "Corinth", None), (3, "Chidi", "Delphi", "gold")]
+        self.load("2026-03-01", *rows)
+        c = self.load("2026-03-02", rows[0], rows[1], (3, "Chidi", "Sparta", "gold"))
+        self.assertEqual((c["changed"], c["unchanged"]), (1, 2))
+        self.assertNotIn("matched", c)
+
     def test_a_deleted_key_is_closed_and_can_come_back(self):
         ada, bram = (1, "Ada", "Athens", "gold"), (2, "Bram", "Corinth", "silver")
         self.load("2026-03-01", ada, bram)

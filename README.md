@@ -34,9 +34,9 @@ dimension from it in one go. There is a made-up week of customers under `example
 $ python examples/make_shop.py
 $ scd2 rebuild --db examples/shop.db --history customer_history --dim dim_customer --key customer_id
 2026-03-01  4 new, 0 changed, 0 gone, 0 back, 0 unchanged  -> 4 rows
-2026-03-02  0 new, 1 changed, 0 gone, 0 back, 2 unchanged  -> 5 rows
-2026-03-03  1 new, 0 changed, 0 gone, 0 back, 3 unchanged  -> 6 rows
-2026-03-04  0 new, 0 changed, 1 gone, 0 back, 3 unchanged  -> 6 rows
+2026-03-02  0 new, 1 changed, 0 gone, 0 back, 3 unchanged  -> 5 rows
+2026-03-03  1 new, 0 changed, 0 gone, 0 back, 4 unchanged  -> 6 rows
+2026-03-04  0 new, 0 changed, 1 gone, 0 back, 4 unchanged  -> 6 rows
 2026-03-05  0 new, 1 changed, 0 gone, 0 back, 3 unchanged  -> 7 rows
 2026-03-06  0 new, 0 changed, 0 gone, 0 back, 4 unchanged  -> 7 rows
 2026-03-07  0 new, 0 changed, 0 gone, 1 back, 4 unchanged  -> 8 rows

@@ -92,6 +92,8 @@ def apply(db, source, dim, key, as_of, track=None, deletes="close", sk=None, typ
             raise Scd2Error(f"{dim} already holds {newest}. {day} is earlier, and late snapshots are not handled")
 
     counts = {name: db.run(sql)[0][0] for name, sql in plan.counts().items()}
+    # Counted by taking away: "differs" is unknown, not false, for two nulls, so NOT of it would lose rows.
+    counts["unchanged"] = counts.pop("matched") - counts["changed"]
     if deletes == "keep":
         counts["gone"] = 0
     db.run("BEGIN")

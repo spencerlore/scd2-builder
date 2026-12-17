@@ -159,7 +159,7 @@ class Plan:
             "back": f"SELECT COUNT(*) FROM {self.S} AS s WHERE {any_row} AND NOT {current}",
             "changed": f"SELECT COUNT(*) {both} AND ({changed})",
             "gone": f"SELECT COUNT(*) FROM {self.D} WHERE is_current = 1 AND NOT {self.in_source()}",
-            "unchanged": f"SELECT COUNT(*) {both} AND NOT ({changed})",
+            "matched": f"SELECT COUNT(*) {both}",
         }
 
 
