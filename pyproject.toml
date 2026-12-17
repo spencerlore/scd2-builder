@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "scd2-builder"
+version = "0.1.0"
+description = "Keeps a type 2 slowly changing dimension up to date from snapshots of a source table."
+readme = "README.md"
+license = { text = "MIT" }
+authors = [{ name = "Spencer Lore" }]
+requires-python = ">=3.11"
+dependencies = []
+
+[project.optional-dependencies]
+duckdb = ["duckdb"]
+
+[project.scripts]
+scd2 = "scd2_builder.__main__:main"
+
+[tool.setuptools]
+packages = ["scd2_builder"]
